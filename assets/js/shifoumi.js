@@ -1,5 +1,6 @@
 const pScore = document.querySelector(".score")
 const pRound = document.querySelector(".round")
+const res = document.querySelector(".result")
 
 let choices = ["papier", "pierre", "ciseaux"];
 let round = 0;
@@ -13,9 +14,13 @@ function result(choice){
 
     if (playerChoice === "pierre" && botChoice === "ciseaux" || playerChoice === "papier" && botChoice === "pierre" || playerChoice === "ciseaux" && botChoice === "papier"){
         pscore += 1;
+        res.textContent = "Vous avez gagné !"
+        res.classList.add('victory')
     }
     else{
         botscore += 1;
+        res.textContent = "Vous avez perdu..."
+        res.classList.add('loose')
     }
 
     pScore.textContent = `score: ${pscore}`
